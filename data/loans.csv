@@ -1,0 +1,6 @@
+loan_id,customer_name,amount,outstanding
+L001,Rahul,100000,75000
+L002,Amit,200000,150000
+L003,Priya,150000,50000
+L004,Rohan,300000,200000
+L005,Ankit,250000,100000
