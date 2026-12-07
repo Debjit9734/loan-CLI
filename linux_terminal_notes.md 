@@ -1,0 +1,85 @@
+# Linux & Terminal – Short Notes
+
+## 1. `ls` – List Files and Directories
+
+Displays the files and folders in the current directory.
+
+```bash
+ls
+```
+
+## 2. `echo` – Display Text or Variable Values
+
+Used to print text or display environment variable values.
+
+```bash
+echo $LOAN_CSV_PATH
+```
+
+## 3. `cd` – Change Directory
+
+Used to move from one directory to another.
+
+```bash
+cd loan-CLI
+```
+
+## 4. `cd ..` – Move to Previous Directory
+
+Moves one level up from the current directory.
+
+```bash
+cd ..
+```
+
+## 5. `export` – Set Environment Variables
+
+Used to create environment variables in the current terminal session.
+
+```bash
+export LOAN_CSV_PATH="data/loans1.csv"
+```
+
+## 6. `sudo` – Run Commands as Administrator
+
+Used to execute commands with administrator privileges.
+
+```bash
+sudo apt update
+```
+
+## 7. `chmod` – Change File Permissions
+
+Used to change the permissions of a file.
+
+```bash
+chmod +x script.sh
+```
+
+This gives the file execute permission.
+
+## 8. `touch` – Create a New File
+
+Used to create an empty file.
+
+```bash
+touch notes.txt
+```
+
+## 9. `curl` – Make HTTP Requests
+
+Used to communicate with websites and APIs from the terminal.
+
+```bash
+curl https://example.com
+```
+
+To display only response headers:
+
+```bash
+curl -I https://example.com
+```
+
+## Conclusion
+
+I learned basic Linux terminal commands for navigating directories, viewing files, setting environment variables, managing file permissions, creating files, and making HTTP requests.
