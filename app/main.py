@@ -1,4 +1,5 @@
 
+import os
 import argparse
 from pathlib import Path
 
@@ -6,35 +7,39 @@ from app.services import load_loans, calculate_summary
 
 
 def main():
-    # Find the project root directory
     project_root = Path(__file__).resolve().parent.parent
 
-    # Configure command-line arguments
+    default_file = os.getenv(
+        "LOAN_CSV_PATH",
+        str(project_root / "data" / "loans.csv")
+    )
+
     parser = argparse.ArgumentParser(
         description="Loan CSV Analyzer - Generate a loan summary"
     )
 
     parser.add_argument(
         "--file",
-        default=str(project_root / "data" / "loans.csv"),
+        default=default_file,
         help="Path to the loan CSV file"
     )
 
     args = parser.parse_args()
-    file_path = Path(args.file)
+
+    file_path = Path(args.file).expanduser()
+
+    if not file_path.is_absolute():
+        file_path = project_root / file_path
 
     try:
-        # Load loan records
         loans = load_loans(str(file_path))
 
         if not loans:
             print("No valid loan records found.")
             return
 
-        # Calculate summary
         summary = calculate_summary(loans)
 
-        # Display results
         print("\n========== LOAN SUMMARY ==========")
         print(f"Total loans: {summary['total_loans']}")
         print(f"Total loan amount: ₹{summary['total_amount']:,.2f}")
