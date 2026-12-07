@@ -83,3 +83,4 @@ curl -I https://example.com
 ## Conclusion
 
 I learned basic Linux terminal commands for navigating directories, viewing files, setting environment variables, managing file permissions, creating files, and making HTTP requests.
+hi
