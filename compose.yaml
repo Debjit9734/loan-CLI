@@ -1,0 +1,28 @@
+
+services:
+  db:
+    image: postgres:latest
+    container_name: loan-postgres
+    environment:
+      POSTGRES_DB: loan_db
+      POSTGRES_USER: loan_user
+      POSTGRES_PASSWORD: loan_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+  cli:
+    build: .
+    container_name: loan-cli-app
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: loan_db
+      DB_USER: loan_user
+      DB_PASSWORD: loan_password
+
+volumes:
+  postgres_data:
